@@ -1,0 +1,113 @@
+/* ===== Menyu sahifasi: taom kartochkalari va markazdagi oynacha ===== */
+.menu-wrap, .menu-top, .chips { max-width: 980px; }
+
+/* Taom kartochkalari */
+.dishes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.dish {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(74, 32, 41, 0.75), rgba(42, 14, 20, 0.9));
+  border: 1px solid var(--line);
+  transition: transform 0.35s cubic-bezier(.2, .9, .2, 1), border-color 0.3s, box-shadow 0.35s;
+}
+.dish:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.dish-img { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: radial-gradient(circle at 40% 35%, #5A2630, #2A0E14); }
+.dish-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(28, 8, 13, 0.75)); }
+.dish-img img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.06); transition: opacity 0.6s, transform 0.8s cubic-bezier(.2, .9, .2, 1); }
+.dish-img img.ok { opacity: 1; transform: none; }
+.dish:hover .dish-img img.ok { transform: scale(1.07); }
+.dish-img .tag { position: absolute; top: 12px; left: 12px; z-index: 1; }
+.dish-body { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
+.dish-name { font-family: var(--serif); font-size: 23px; font-weight: 600; line-height: 1.1; color: var(--text); }
+.dish-meta { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.dish-meta svg { width: 13px; height: 13px; color: var(--gold); }
+.dish-desc { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.5; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dish-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.price { font-weight: 800; color: var(--gold); font-size: 16px; }
+.dish-plus { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--bg-deep); transition: transform 0.3s cubic-bezier(.2, 1.6, .4, 1); }
+.dish-plus svg { width: 18px; height: 18px; }
+.dish:hover .dish-plus { transform: rotate(90deg) scale(1.08); }
+.tag { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(28, 8, 13, 0.75); color: var(--gold-soft); border: 1px solid rgba(201, 161, 91, 0.4); backdrop-filter: blur(6px); }
+.tag--new { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+
+/* Ekranga kirganda navbat bilan paydo bo'lish */
+.dish, .cat-title { opacity: 0; transform: translateY(26px); }
+.dish.in, .cat-title.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s, transform 0.7s cubic-bezier(.2, .9, .2, 1), border-color 0.3s, box-shadow 0.35s;
+  transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s;
+}
+.dish.in:hover { transform: translateY(-6px); transition-delay: 0s; border-color: rgba(201, 161, 91, 0.5); box-shadow: 0 24px 40px -22px rgba(0, 0, 0, 0.9); }
+
+/* ===== Taom oynachasi (markazda) ===== */
+.dish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(10, 3, 5, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.dish-modal.open { opacity: 1; pointer-events: auto; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dm {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(820px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #431C25, var(--bg) 70%);
+  border: 1px solid rgba(201, 161, 91, 0.3);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: transform 0.45s cubic-bezier(.2, 1.3, .35, 1), opacity 0.3s;
+}
+.dish-modal.open .dm { opacity: 1; transform: none; }
+.dm-close { position: absolute; top: 14px; right: 14px; z-index: 3; background: rgba(28, 8, 13, 0.7); backdrop-filter: blur(6px); }
+.dm-close:hover { color: var(--gold); border-color: var(--gold); }
+.dm-img { position: relative; min-height: 100%; background: #2A0E14; overflow: hidden; }
+.dm-img img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; display: block; transform: scale(1.12); transition: transform 1.2s cubic-bezier(.2, .9, .2, 1); }
+.dish-modal.open .dm-img img { transform: none; }
+.dm-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, #3A1820); pointer-events: none; }
+.dm-img .tag { position: absolute; top: 16px; left: 16px; z-index: 1; font-size: 11px; }
+.dm-body { display: flex; flex-direction: column; gap: 16px; padding: 34px 28px 28px; }
+.dm-body > * { opacity: 0; transform: translateY(12px); }
+.dish-modal.open .dm-body > * { opacity: 1; transform: none; transition: opacity 0.45s, transform 0.5s cubic-bezier(.2, .9, .2, 1); }
+.dish-modal.open .dm-body > :nth-child(1) { transition-delay: 0.12s; }
+.dish-modal.open .dm-body > :nth-child(2) { transition-delay: 0.18s; }
+.dish-modal.open .dm-body > :nth-child(3) { transition-delay: 0.24s; }
+.dish-modal.open .dm-body > :nth-child(4) { transition-delay: 0.3s; }
+.dish-modal.open .dm-body > :nth-child(5) { transition-delay: 0.36s; }
+.dm-title { font-family: var(--serif); font-size: 38px; font-weight: 600; line-height: 1.05; color: var(--gold-soft); padding-right: 40px; }
+.dm-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.dm-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(28, 8, 13, 0.55); border: 1px solid var(--line); color: var(--text); }
+.dm-chip svg { width: 13px; height: 13px; }
+.dm-chip--gold { color: var(--gold); border-color: rgba(201, 161, 91, 0.45); }
+.dm-desc { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+.dm-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line); }
+.dm-label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.dm-price { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1; color: var(--gold); }
+
+@media (max-width: 700px) {
+  .dish-modal { padding: 14px; }
+  .dm { grid-template-columns: 1fr; border-radius: 24px; }
+  .dm-img img { aspect-ratio: 4 / 3; }
+  .dm-img::after { background: linear-gradient(180deg, transparent 55%, #3A1820); }
+  .dm-body { padding: 20px 20px 22px; gap: 14px; }
+  .dm-title { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dish, .cat-title, .dm, .dm-body > *, .dm-img img { transition: none !important; opacity: 1; transform: none; }
+}
